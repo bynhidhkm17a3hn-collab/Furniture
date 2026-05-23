@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-/* ===== (toàn bộ CSS giữ nguyên từ file gốc) ===== */
 :root{--cream:#f5f0e8;--cream-dark:#ede8de;--brown:#5c3d2e;--brown-dark:#3d2416;--brown-mid:#7a5240;--text:#1a1410;--text-muted:#8a7a6e;--border:#d4c9b8;--white:#faf8f5;--gold:#b8965a;}
 *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
 body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
@@ -271,6 +270,17 @@ textarea.form-input{resize:vertical;min-height:120px;}
 .search-product-img{width:80px;height:64px;object-fit:cover;flex-shrink:0;}
 .search-product-name{font-size:13px;font-weight:400;line-height:1.3;margin-bottom:4px;}
 .search-product-price{font-size:12px;color:var(--brown);}
+/* Active filters indicator */
+.active-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.active-filter-tag{display:inline-flex;align-items:center;gap:6px;background:var(--brown);color:white;padding:5px 12px;font-size:11px;letter-spacing:.08em;}
+.active-filter-tag button{background:none;border:none;color:white;cursor:pointer;font-size:14px;line-height:1;padding:0;opacity:.8;}
+.active-filter-tag button:hover{opacity:1;}
+.clear-filters{font-size:11px;color:var(--brown);text-decoration:underline;cursor:pointer;letter-spacing:.08em;background:none;border:none;padding:5px 0;}
+.no-products-msg{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);}
+.no-products-msg svg{margin-bottom:16px;opacity:.4;}
+.no-products-msg p{font-size:14px;font-weight:300;margin-bottom:16px;}
+.no-products-msg button{background:none;border:1px solid var(--brown);color:var(--brown);padding:10px 24px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.no-products-msg button:hover{background:var(--brown);color:white;}
 footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px 32px;margin-top:0;}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr;gap:56px;margin-bottom:48px;}
 .footer-brand .logo{color:white;display:block;margin-bottom:16px;}
@@ -418,6 +428,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
   <div class="page-banner" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800');"><div class="page-banner-content"><h1>Sản Phẩm</h1><div class="breadcrumb">Trang Chủ <span>›</span> Sản Phẩm</div></div></div>
   <div class="products-layout">
     <aside class="filters-sidebar">
+      <!-- DANH MỤC -->
       <div class="filter-group">
         <div class="filter-title">Danh Mục</div>
         <div class="filter-item active" onclick="filterCategory('all',this)">Tất cả sản phẩm <span class="filter-count" id="countAll">(0)</span></div>
@@ -428,20 +439,31 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
         <div class="filter-item" onclick="filterCategory('tu',this)">Tủ & Kệ lưu trữ <span class="filter-count" id="countTu">(0)</span></div>
         <div class="filter-item" onclick="filterCategory('den',this)">Đèn & Đồ trang trí <span class="filter-count" id="countDen">(0)</span></div>
       </div>
+      <!-- KHOẢNG GIÁ — đã có id + onchange -->
       <div class="filter-group">
         <div class="filter-title">Khoảng Giá</div>
-        <label class="filter-checkbox"><input type="checkbox"> Dưới 10.000.000 đ</label>
-        <label class="filter-checkbox"><input type="checkbox"> 10.000.000 - 20.000.000 đ</label>
-        <label class="filter-checkbox"><input type="checkbox" checked style="accent-color:var(--brown)"> 20.000.000 - 50.000.000 đ</label>
-        <label class="filter-checkbox"><input type="checkbox"> Trên 50.000.000 đ</label>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="price1" onchange="renderProductsGrid()"> Dưới 10.000.000 đ
+        </label>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="price2" onchange="renderProductsGrid()"> 10.000.000 – 20.000.000 đ
+        </label>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="price3" onchange="renderProductsGrid()"> 20.000.000 – 50.000.000 đ
+        </label>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="price4" onchange="renderProductsGrid()"> Trên 50.000.000 đ
+        </label>
+        <button class="clear-filters" id="clearPriceBtn" style="display:none;" onclick="clearPriceFilters()">✕ Bỏ lọc giá</button>
       </div>
+      <!-- CHẤT LIỆU -->
       <div class="filter-group">
         <div class="filter-title">Chất Liệu</div>
-        <label class="filter-checkbox"><input type="checkbox" checked style="accent-color:var(--brown)"> Gỗ tự nhiên (Sồi, Óc chó)</label>
-        <label class="filter-checkbox"><input type="checkbox"> Gỗ công nghiệp cao cấp</label>
-        <label class="filter-checkbox"><input type="checkbox"> Da bò Italy</label>
-        <label class="filter-checkbox"><input type="checkbox"> Vải nỉ chống thấm</label>
-        <label class="filter-checkbox"><input type="checkbox"> Kim loại / Hợp kim</label>
+        <label class="filter-checkbox"><input type="checkbox" onchange="renderProductsGrid()"> Gỗ tự nhiên (Sồi, Óc chó)</label>
+        <label class="filter-checkbox"><input type="checkbox" onchange="renderProductsGrid()"> Gỗ công nghiệp cao cấp</label>
+        <label class="filter-checkbox"><input type="checkbox" onchange="renderProductsGrid()"> Da bò Italy</label>
+        <label class="filter-checkbox"><input type="checkbox" onchange="renderProductsGrid()"> Vải nỉ chống thấm</label>
+        <label class="filter-checkbox"><input type="checkbox" onchange="renderProductsGrid()"> Kim loại / Hợp kim</label>
       </div>
     </aside>
     <div class="products-main">
@@ -449,6 +471,8 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
         <div class="products-count" id="productsCountLabel">Đang tải...</div>
         <div class="sort-select">Sắp xếp theo: <select id="sortSelect" onchange="renderProductsGrid()"><option value="newest">Hàng mới nhất</option><option value="price_asc">Giá thấp đến cao</option><option value="price_desc">Giá cao đến thấp</option></select></div>
       </div>
+      <!-- Active filter tags -->
+      <div class="active-filters" id="activeFilterTags"></div>
       <div class="products-grid-main" id="productsGridMain"><div class="loading-spinner">Đang tải sản phẩm</div></div>
       <div class="pagination"><button class="page-btn">‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">›</button></div>
     </div>
@@ -624,7 +648,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
 
 <script>
 // ============================================================
-// ⚙️ CẤU HÌNH SUPABASE — THAY 2 DÒNG NÀY
+// ⚙️ CẤU HÌNH SUPABASE
 // ============================================================
 const SUPABASE_URL = 'https://arcygcxfzyckglzxpgsq.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFyY3lnY3hmenlja2dsenhwZ3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1NDkyNDksImV4cCI6MjA5NTEyNTI0OX0.SZ_rnI9wXj4QsjoIb2SAoef6RJR5bC6kx3SyTJOQroQ';
@@ -632,7 +656,6 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Session ID cho giỏ hàng (không cần đăng nhập)
 const SESSION_ID = (() => {
   let id = localStorage.getItem('ancuong_session');
   if (!id) { id = 'sess_' + Math.random().toString(36).slice(2); localStorage.setItem('ancuong_session', id); }
@@ -683,6 +706,14 @@ function navigate(page) {
 let allProducts = [];
 let activeCategory = 'all';
 
+// Khoảng giá: [min, max] — null = không giới hạn
+const PRICE_RANGES = [
+  { id: 'price1', label: 'Dưới 10 triệu',      min: 0,          max: 10_000_000 },
+  { id: 'price2', label: '10 – 20 triệu',       min: 10_000_000, max: 20_000_000 },
+  { id: 'price3', label: '20 – 50 triệu',       min: 20_000_000, max: 50_000_000 },
+  { id: 'price4', label: 'Trên 50 triệu',       min: 50_000_000, max: Infinity   },
+];
+
 async function fetchProducts() {
   const { data, error } = await db.from('products').select('*').eq('in_stock', true).order('created_at', { ascending: false });
   if (error) { console.error('Lỗi tải sản phẩm:', error); return []; }
@@ -700,17 +731,64 @@ function updateCategoryCounts() {
   });
 }
 
+// ============================================================
+// LỌC SẢN PHẨM — hàm chính đã được sửa
+// ============================================================
 function getFilteredProducts() {
-  let list = activeCategory === 'all' ? [...allProducts] : allProducts.filter(p => p.category === activeCategory);
+  // 1. Lọc theo danh mục
+  let list = activeCategory === 'all'
+    ? [...allProducts]
+    : allProducts.filter(p => p.category === activeCategory);
+
+  // 2. Lọc theo khoảng giá (chỉ áp dụng nếu có ít nhất 1 checkbox được tick)
+  const checkedRanges = PRICE_RANGES.filter(r => document.getElementById(r.id)?.checked);
+  if (checkedRanges.length > 0) {
+    list = list.filter(p =>
+      checkedRanges.some(r => p.price >= r.min && p.price < r.max)
+    );
+  }
+
+  // 3. Sắp xếp
   const sort = document.getElementById('sortSelect')?.value || 'newest';
-  if (sort === 'price_asc') list.sort((a,b) => a.price - b.price);
-  else if (sort === 'price_desc') list.sort((a,b) => b.price - a.price);
+  if (sort === 'price_asc')  list.sort((a, b) => a.price - b.price);
+  if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+
   return list;
+}
+
+// Hiển thị/ẩn nút "Bỏ lọc giá" và render active tags
+function updateActiveFilterUI() {
+  const checkedRanges = PRICE_RANGES.filter(r => document.getElementById(r.id)?.checked);
+  const clearBtn = document.getElementById('clearPriceBtn');
+  const tagsEl  = document.getElementById('activeFilterTags');
+  if (!clearBtn || !tagsEl) return;
+
+  clearBtn.style.display = checkedRanges.length > 0 ? 'block' : 'none';
+
+  tagsEl.innerHTML = checkedRanges.map(r => `
+    <span class="active-filter-tag">
+      ${r.label}
+      <button onclick="removePriceFilter('${r.id}')" title="Bỏ lọc này">×</button>
+    </span>`).join('');
+}
+
+function removePriceFilter(id) {
+  const el = document.getElementById(id);
+  if (el) el.checked = false;
+  renderProductsGrid();
+}
+
+function clearPriceFilters() {
+  PRICE_RANGES.forEach(r => {
+    const el = document.getElementById(r.id);
+    if (el) el.checked = false;
+  });
+  renderProductsGrid();
 }
 
 function productCardHTML(p, i) {
   return `
-    <div class="product-card" data-reveal data-reveal-delay="${(i%3)+1}">
+    <div class="product-card" data-reveal data-reveal-delay="${(i % 3) + 1}">
       <div class="product-img">
         <img src="${p.img}" alt="${p.name}" loading="lazy">
         ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
@@ -728,7 +806,7 @@ async function renderHomeProducts() {
   const grid = document.getElementById('homeProductsGrid');
   if (!grid) return;
   if (!allProducts.length) await fetchProducts();
-  grid.innerHTML = allProducts.slice(0,3).map(productCardHTML).join('');
+  grid.innerHTML = allProducts.slice(0, 3).map(productCardHTML).join('');
   setTimeout(initReveal, 100);
 }
 
@@ -736,9 +814,25 @@ async function renderProductsGrid() {
   const grid = document.getElementById('productsGridMain');
   if (!grid) return;
   if (!allProducts.length) await fetchProducts();
+
+  updateActiveFilterUI();
   const list = getFilteredProducts();
-  document.getElementById('productsCountLabel').textContent = `Hiển thị 1-${list.length} của ${list.length} sản phẩm`;
-  grid.innerHTML = list.length ? list.map(productCardHTML).join('') : '<p style="color:var(--text-muted);padding:40px;">Không có sản phẩm nào.</p>';
+
+  document.getElementById('productsCountLabel').textContent =
+    `Hiển thị ${list.length} của ${allProducts.length} sản phẩm`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="no-products-msg">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <p>Không tìm thấy sản phẩm nào phù hợp với bộ lọc đã chọn.</p>
+        <button onclick="clearPriceFilters()">Xóa bộ lọc giá</button>
+      </div>`;
+  } else {
+    grid.innerHTML = list.map(productCardHTML).join('');
+  }
   setTimeout(initReveal, 100);
 }
 
@@ -766,8 +860,8 @@ async function renderProjects(typeFilter) {
   if (!grid) return;
   if (!allProjects.length) await fetchProjects();
   const list = typeFilter ? allProjects.filter(p => p.type === typeFilter) : allProjects;
-  grid.innerHTML = list.map((p,i) => `
-    <div class="project-item" data-reveal data-reveal-delay="${(i%3)+1}">
+  grid.innerHTML = list.map((p, i) => `
+    <div class="project-item" data-reveal data-reveal-delay="${(i % 3) + 1}">
       <img src="${p.img}" alt="${p.name}" loading="lazy">
       <div class="project-overlay">
         <div class="project-name">${p.name}</div>
@@ -781,8 +875,8 @@ async function renderHomeProjects() {
   const grid = document.getElementById('homeProjectsGrid');
   if (!grid) return;
   if (!allProjects.length) await fetchProjects();
-  grid.innerHTML = allProjects.slice(0,3).map((p,i) => `
-    <div class="product-card" data-reveal data-reveal-delay="${i+1}" onclick="navigate('projects')">
+  grid.innerHTML = allProjects.slice(0, 3).map((p, i) => `
+    <div class="product-card" data-reveal data-reveal-delay="${i + 1}" onclick="navigate('projects')">
       <div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
       <div class="product-info">
         <div class="product-category">${p.location}</div>
@@ -830,10 +924,13 @@ async function renderNews(catFilter) {
       </div>`;
   }
 
-  const list = catFilter ? allNews.filter(n => n.cat === catFilter && !n.featured) : allNews.filter(n => !n.featured);
+  const list = catFilter
+    ? allNews.filter(n => n.cat === catFilter && !n.featured)
+    : allNews.filter(n => !n.featured);
+
   if (!grid) return;
-  grid.innerHTML = list.map((n,i) => `
-    <div class="news-card" data-reveal data-reveal-delay="${(i%3)+1}">
+  grid.innerHTML = list.map((n, i) => `
+    <div class="news-card" data-reveal data-reveal-delay="${(i % 3) + 1}">
       <div class="news-card-img"><img src="${n.img}" alt="${n.title}" loading="lazy"></div>
       <div class="news-cat-date"><div class="news-cat">${n.cat}</div><div class="news-date">${n.date}</div></div>
       <h3>${n.title}</h3>
@@ -865,7 +962,6 @@ async function fetchCart() {
 }
 
 async function addToCart(productId) {
-  // Kiểm tra đã có chưa
   const { data: existing } = await db
     .from('cart_items')
     .select('id, qty')
@@ -885,7 +981,7 @@ async function addToCart(productId) {
 
 async function updateCartBadge() {
   const { data } = await db.from('cart_items').select('qty').eq('session_id', SESSION_ID);
-  const total = (data || []).reduce((s,i) => s + i.qty, 0);
+  const total = (data || []).reduce((s, i) => s + i.qty, 0);
   document.getElementById('cartBadge').textContent = total;
 }
 
@@ -920,7 +1016,7 @@ async function renderCart() {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
       </button>
     </div>`).join('');
-  const total = cartCache.reduce((s,i) => s + i.products.price * i.qty, 0);
+  const total = cartCache.reduce((s, i) => s + i.products.price * i.qty, 0);
   document.getElementById('cartSubtotal').textContent = formatPrice(total);
   document.getElementById('cartTotal').textContent = formatPrice(total);
   setTimeout(initReveal, 100);
@@ -960,38 +1056,35 @@ async function renderCheckoutSummary() {
       <div class="order-item-info"><div class="order-item-name">${item.products.name}</div><div class="order-item-detail">SL: ${item.qty}</div></div>
       <div class="order-item-price">${formatPrice(item.products.price * item.qty)}</div>
     </div>`).join('');
-  const total = cartCache.reduce((s,i) => s + i.products.price * i.qty, 0);
+  const total = cartCache.reduce((s, i) => s + i.products.price * i.qty, 0);
   document.getElementById('ckSubtotal').textContent = formatPrice(total);
   document.getElementById('ckTotal').textContent = formatPrice(total);
 }
 
 async function placeOrder() {
-  const name = document.getElementById('ckName')?.value.trim();
-  const phone = document.getElementById('ckPhone')?.value.trim();
-  const email = document.getElementById('ckEmail')?.value.trim();
+  const name    = document.getElementById('ckName')?.value.trim();
+  const phone   = document.getElementById('ckPhone')?.value.trim();
+  const email   = document.getElementById('ckEmail')?.value.trim();
   const address = document.getElementById('ckAddress')?.value.trim();
   if (!name || !phone || !email || !address) { showToast('Vui lòng điền đầy đủ thông tin bắt buộc!'); return; }
 
-  const total = cartCache.reduce((s,i) => s + i.products.price * i.qty, 0);
+  const total = cartCache.reduce((s, i) => s + i.products.price * i.qty, 0);
   const { data: order, error: orderErr } = await db.from('orders').insert({
     session_id: SESSION_ID, full_name: name, phone, email, address,
-    city: document.getElementById('ckCity')?.value,
+    city:    document.getElementById('ckCity')?.value,
     district: document.getElementById('ckDistrict')?.value,
-    note: document.getElementById('ckNote')?.value,
+    note:    document.getElementById('ckNote')?.value,
     payment_method: selectedPayment,
     total_amount: total
   }).select().single();
 
   if (orderErr) { showToast('Có lỗi xảy ra. Vui lòng thử lại!'); console.error(orderErr); return; }
 
-  // Lưu order_items
   const items = cartCache.map(i => ({
     order_id: order.id, product_id: i.product_id,
     name: i.products.name, price: i.products.price, qty: i.qty, img: i.products.img
   }));
   await db.from('order_items').insert(items);
-
-  // Xóa giỏ hàng
   await db.from('cart_items').delete().eq('session_id', SESSION_ID);
   cartCache = [];
   await updateCartBadge();
@@ -1004,9 +1097,9 @@ async function placeOrder() {
 // SUPABASE: CONTACT
 // ============================================================
 async function submitContact() {
-  const name = document.getElementById('contactName')?.value.trim();
-  const phone = document.getElementById('contactPhone')?.value.trim();
-  const email = document.getElementById('contactEmail')?.value.trim();
+  const name    = document.getElementById('contactName')?.value.trim();
+  const phone   = document.getElementById('contactPhone')?.value.trim();
+  const email   = document.getElementById('contactEmail')?.value.trim();
   const message = document.getElementById('contactMessage')?.value.trim();
   if (!name || !phone || !email || !message) { showToast('Vui lòng điền đầy đủ thông tin!'); return; }
 
@@ -1026,7 +1119,7 @@ async function submitContact() {
 // SUPABASE AUTH
 // ============================================================
 async function loginUser() {
-  const email = document.getElementById('loginEmail')?.value;
+  const email    = document.getElementById('loginEmail')?.value;
   const password = document.getElementById('loginPassword')?.value;
   if (!email || !password) { showToast('Vui lòng nhập email và mật khẩu!'); return; }
   const { error } = await db.auth.signInWithPassword({ email, password });
@@ -1035,9 +1128,9 @@ async function loginUser() {
 }
 
 async function registerUser() {
-  const email = document.getElementById('regEmail')?.value;
+  const email    = document.getElementById('regEmail')?.value;
   const password = document.getElementById('regPassword')?.value;
-  const name = document.getElementById('regName')?.value;
+  const name     = document.getElementById('regName')?.value;
   if (!email || !password || !name) { showToast('Vui lòng điền đầy đủ thông tin!'); return; }
   if (password.length < 6) { showToast('Mật khẩu phải có ít nhất 6 ký tự!'); return; }
   const { error } = await db.auth.signUp({ email, password, options: { data: { full_name: name } } });
@@ -1061,7 +1154,7 @@ function openSearch() {
 function closeSearch() { document.getElementById('searchOverlay').classList.remove('active'); }
 
 function renderSearchDefault() {
-  const grid = document.getElementById('searchResults');
+  const grid   = document.getElementById('searchResults');
   const header = document.getElementById('searchResultCount');
   const featured = allProducts.slice(0, 4);
   header.textContent = `Sản phẩm nổi bật (${allProducts.length})`;
@@ -1073,26 +1166,36 @@ function renderSearchDefault() {
 }
 
 function handleSearch(val) {
-  const grid = document.getElementById('searchResults');
+  const grid   = document.getElementById('searchResults');
   const header = document.getElementById('searchResultCount');
   if (!val.trim()) { renderSearchDefault(); return; }
-  const results = allProducts.filter(p => p.name.toLowerCase().includes(val.toLowerCase())).slice(0,4);
+  const results = allProducts.filter(p => p.name.toLowerCase().includes(val.toLowerCase())).slice(0, 4);
   header.textContent = `Kết quả tìm kiếm (${results.length})`;
   grid.innerHTML = results.length
-    ? results.map(p => `<div class="search-product-item" onclick="navigate('products');closeSearch();"><img class="search-product-img" src="${p.img}" alt="${p.name}"><div><div class="search-product-name">${p.name}</div><div class="search-product-price">${formatPrice(p.price)}</div></div></div>`).join('')
+    ? results.map(p => `
+        <div class="search-product-item" onclick="navigate('products');closeSearch();">
+          <img class="search-product-img" src="${p.img}" alt="${p.name}">
+          <div><div class="search-product-name">${p.name}</div><div class="search-product-price">${formatPrice(p.price)}</div></div>
+        </div>`).join('')
     : '<div style="color:var(--text-muted);font-size:13px;padding:16px;">Không tìm thấy sản phẩm nào.</div>';
 }
 
-document.getElementById('searchOverlay').addEventListener('click', function(e) { if (e.target === this) closeSearch(); });
+document.getElementById('searchOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeSearch();
+});
 
 // ============================================================
 // SCROLL REVEAL & HEADER
 // ============================================================
 function initReveal() {
   const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
+    });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.page.active [data-reveal]').forEach(el => { el.classList.remove('revealed'); obs.observe(el); });
+  document.querySelectorAll('.page.active [data-reveal]').forEach(el => {
+    el.classList.remove('revealed'); obs.observe(el);
+  });
 }
 
 window.addEventListener('scroll', () => {
