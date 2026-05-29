@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AN CUONG INT. — Nội Thất Cao Cấp</title>
+<title>Lumi Home — Nội Thất Cao Cấp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -97,6 +97,11 @@ nav{max-width:1400px;margin:0 auto;padding:0 40px;height:70px;display:flex;align
 .pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:56px;}
 .page-btn{width:38px;height:38px;border:1px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all .2s;}
 .page-btn:hover,.page-btn.active{background:var(--brown);color:white;border-color:var(--brown);}
+/* filter active indicator */
+.filter-active-bar{background:var(--cream-dark);border:1px solid var(--border);padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--brown);display:none;align-items:center;justify-content:space-between;}
+.filter-active-bar.visible{display:flex;}
+.filter-reset{font-size:11px;color:var(--text-muted);cursor:pointer;letter-spacing:.05em;text-decoration:underline;}
+.filter-reset:hover{color:var(--brown);}
 .collections-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:80px 40px;max-width:1400px;margin:0 auto;}
 .collection-page-card{cursor:pointer;}
 .collection-page-img{aspect-ratio:16/10;overflow:hidden;margin-bottom:24px;}
@@ -270,17 +275,6 @@ textarea.form-input{resize:vertical;min-height:120px;}
 .search-product-img{width:80px;height:64px;object-fit:cover;flex-shrink:0;}
 .search-product-name{font-size:13px;font-weight:400;line-height:1.3;margin-bottom:4px;}
 .search-product-price{font-size:12px;color:var(--brown);}
-/* Active filters indicator */
-.active-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
-.active-filter-tag{display:inline-flex;align-items:center;gap:6px;background:var(--brown);color:white;padding:5px 12px;font-size:11px;letter-spacing:.08em;}
-.active-filter-tag button{background:none;border:none;color:white;cursor:pointer;font-size:14px;line-height:1;padding:0;opacity:.8;}
-.active-filter-tag button:hover{opacity:1;}
-.clear-filters{font-size:11px;color:var(--brown);text-decoration:underline;cursor:pointer;letter-spacing:.08em;background:none;border:none;padding:5px 0;}
-.no-products-msg{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);}
-.no-products-msg svg{margin-bottom:16px;opacity:.4;}
-.no-products-msg p{font-size:14px;font-weight:300;margin-bottom:16px;}
-.no-products-msg button{background:none;border:1px solid var(--brown);color:var(--brown);padding:10px 24px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
-.no-products-msg button:hover{background:var(--brown);color:white;}
 footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px 32px;margin-top:0;}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr;gap:56px;margin-bottom:48px;}
 .footer-brand .logo{color:white;display:block;margin-bottom:16px;}
@@ -352,7 +346,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
 <!-- HEADER -->
 <header id="mainHeader">
   <nav>
-    <span class="logo" onclick="navigate('home')">AN CUONG INT.</span>
+    <span class="logo" onclick="navigate('home')">Lumi Home</span>
     <ul class="nav-links">
       <li><a onclick="navigate('home')" data-page="home">Trang Chủ</a></li>
       <li><a onclick="navigate('products')" data-page="products">Sản Phẩm</a></li>
@@ -414,12 +408,12 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
   </div>
   <footer>
     <div class="footer-grid">
-      <div class="footer-brand"><span class="logo">AN CUONG INT.</span><p>Thương hiệu nội thất cao cấp hàng đầu, mang đến những giải pháp không gian sống hoàn hảo và tinh tế nhất cho ngôi nhà của bạn.</p><div class="social-links"><div class="social-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><div class="social-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div></div>
+      <div class="footer-brand"><span class="logo">Lumi Home</span><p>Thương hiệu nội thất cao cấp hàng đầu, mang đến những giải pháp không gian sống hoàn hảo và tinh tế nhất cho ngôi nhà của bạn.</p><div class="social-links"><div class="social-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><div class="social-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div></div>
       <div class="footer-col"><h4>Liên Kết</h4><ul><li><a onclick="navigate('home')">Về chúng tôi</a></li><li><a onclick="navigate('products')">Sản phẩm</a></li><li><a onclick="navigate('collections')">Bộ sưu tập</a></li><li><a onclick="navigate('projects')">Dự án</a></li></ul></div>
       <div class="footer-col"><h4>Hỗ Trợ</h4><ul><li><a href="#">Chính sách bảo hành</a></li><li><a href="#">Chính sách đổi trả</a></li><li><a href="#">Giao hàng & Lắp đặt</a></li><li><a href="#">Câu hỏi thường gặp</a></li></ul></div>
       <div class="footer-col"><h4>Thông Tin Liên Hệ</h4><div class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>27B Nguyễn Đình Chiểu, Q.1, TP.HCM</div><div class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>1900 123 456</div><div class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contact@ancuong-int.vn</div></div>
     </div>
-    <div class="footer-bottom"><p>© 2025 An Cuong Interior. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Điều khoản sử dụng</a><a href="#">Bảo mật thông tin</a></div></div>
+    <div class="footer-bottom"><p>© 2025  Lumi Home Interior. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Điều khoản sử dụng</a><a href="#">Bảo mật thông tin</a></div></div>
   </footer>
 </div>
 
@@ -439,9 +433,14 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
         <div class="filter-item" onclick="filterCategory('tu',this)">Tủ & Kệ lưu trữ <span class="filter-count" id="countTu">(0)</span></div>
         <div class="filter-item" onclick="filterCategory('den',this)">Đèn & Đồ trang trí <span class="filter-count" id="countDen">(0)</span></div>
       </div>
-      <!-- KHOẢNG GIÁ — đã có id + onchange -->
+
+      <!-- KHOẢNG GIÁ — ĐÃ SỬA: thêm id + onchange -->
       <div class="filter-group">
         <div class="filter-title">Khoảng Giá</div>
+        <div class="filter-active-bar" id="priceFilterBar">
+          <span id="priceFilterLabel">Đang lọc giá</span>
+          <span class="filter-reset" onclick="resetPriceFilter()">Xóa lọc</span>
+        </div>
         <label class="filter-checkbox">
           <input type="checkbox" id="price1" onchange="renderProductsGrid()"> Dưới 10.000.000 đ
         </label>
@@ -454,8 +453,8 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
         <label class="filter-checkbox">
           <input type="checkbox" id="price4" onchange="renderProductsGrid()"> Trên 50.000.000 đ
         </label>
-        <button class="clear-filters" id="clearPriceBtn" style="display:none;" onclick="clearPriceFilters()">✕ Bỏ lọc giá</button>
       </div>
+
       <!-- CHẤT LIỆU -->
       <div class="filter-group">
         <div class="filter-title">Chất Liệu</div>
@@ -466,18 +465,29 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
         <label class="filter-checkbox"><input type="checkbox" onchange="renderProductsGrid()"> Kim loại / Hợp kim</label>
       </div>
     </aside>
+
     <div class="products-main">
       <div class="products-toolbar">
         <div class="products-count" id="productsCountLabel">Đang tải...</div>
-        <div class="sort-select">Sắp xếp theo: <select id="sortSelect" onchange="renderProductsGrid()"><option value="newest">Hàng mới nhất</option><option value="price_asc">Giá thấp đến cao</option><option value="price_desc">Giá cao đến thấp</option></select></div>
+        <div class="sort-select">Sắp xếp theo:
+          <select id="sortSelect" onchange="renderProductsGrid()">
+            <option value="newest">Hàng mới nhất</option>
+            <option value="price_asc">Giá thấp đến cao</option>
+            <option value="price_desc">Giá cao đến thấp</option>
+          </select>
+        </div>
       </div>
-      <!-- Active filter tags -->
-      <div class="active-filters" id="activeFilterTags"></div>
       <div class="products-grid-main" id="productsGridMain"><div class="loading-spinner">Đang tải sản phẩm</div></div>
-      <div class="pagination"><button class="page-btn">‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">›</button></div>
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">›</button>
+      </div>
     </div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Điều khoản sử dụng</a><a href="#">Bảo mật thông tin</a></div></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Điều khoản sử dụng</a><a href="#">Bảo mật thông tin</a></div></div></footer>
 </div>
 
 <!-- COLLECTIONS PAGE -->
@@ -490,7 +500,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
     <div class="collection-page-card" data-reveal onclick="navigate('products')"><div class="collection-page-img"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=900" alt="Classic Luxury"></div><div class="collection-page-name">Classic Luxury</div><div class="collection-page-desc">Định nghĩa lại sự xa xỉ qua từng chi tiết chế tác thủ công, chất liệu da bò Italy và điểm nhấn kim loại sang trọng.</div><span class="collection-explore">Khám phá ngay →</span></div>
     <div class="collection-page-card" data-reveal data-reveal-delay="2" onclick="navigate('products')"><div class="collection-page-img"><img src="https://images.unsplash.com/photo-1583845112203-29329902332e?w=900" alt="Nordic Breeze"></div><div class="collection-page-name">Nordic Breeze</div><div class="collection-page-desc">Lấy cảm hứng từ vùng Bắc Âu, mang đến cảm giác ấm áp, chan hòa ánh sáng và gần gũi với thiên nhiên nguyên sơ.</div><span class="collection-explore">Khám phá ngay →</span></div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:40px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Điều khoản sử dụng</a><a href="#">Bảo mật thông tin</a></div></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:40px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Điều khoản sử dụng</a><a href="#">Bảo mật thông tin</a></div></div></footer>
 </div>
 
 <!-- PROJECTS PAGE -->
@@ -508,7 +518,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
     <div class="projects-masonry" id="projectsGrid"><div class="loading-spinner">Đang tải dự án</div></div>
     <div style="text-align:center;margin-top:48px;" data-reveal><button class="load-more-btn">Xem thêm dự án</button></div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:40px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:40px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p></div></footer>
 </div>
 
 <!-- NEWS PAGE -->
@@ -519,7 +529,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
     <div id="newsFeatured" data-reveal></div>
     <div class="news-grid" id="newsGrid"><div class="loading-spinner">Đang tải tin tức</div></div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:20px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:20px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p></div></footer>
 </div>
 
 <!-- CONTACT PAGE -->
@@ -532,7 +542,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
         <p>Chúng tôi luôn sẵn lòng lắng nghe và giải đáp mọi thắc mắc của bạn. Dù bạn cần tư vấn về không gian, thông tin sản phẩm hay dịch vụ thiết kế, đội ngũ chuyên gia của chúng tôi sẽ hỗ trợ tận tâm nhất.</p>
         <div class="contact-info-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><div class="contact-info-label">Trụ Sở Chính</div><div class="contact-info-value">27B Nguyễn Đình Chiểu, P. Đa Kao, Q.1, TP. Hồ Chí Minh</div></div></div>
         <div class="contact-info-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><div class="contact-info-label">Hotline CSKH</div><div class="contact-info-value">1900 123 456 (8:00 - 20:00)</div></div></div>
-        <div class="contact-info-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><div><div class="contact-info-label">Email Hỗ Trợ</div><div class="contact-info-value">contact@ancuong-int.vn</div></div></div>
+        <div class="contact-info-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><div><div class="contact-info-label">Email Hỗ Trợ</div><div class="contact-info-value">contact@alumihome-int.vn</div></div></div>
         <div class="contact-info-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><div class="contact-info-label">Giờ Hoạt Động</div><div class="contact-info-value">Thứ 2 - Chủ Nhật: 08:30 - 20:30</div></div></div>
       </div>
       <div class="contact-form-box" data-reveal data-reveal-delay="2">
@@ -556,7 +566,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
       </div>
     </div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:20px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:20px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p></div></footer>
 </div>
 
 <!-- CART PAGE -->
@@ -578,7 +588,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
       <div class="secure-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Thanh toán an toàn & bảo mật</div>
     </div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025  Lumi Home Interior. All rights reserved.</p></div></footer>
 </div>
 
 <!-- CHECKOUT PAGE -->
@@ -616,7 +626,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
       <div class="secure-badge" style="margin-top:14px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Thông tin được bảo mật hóa SSL.</div>
     </div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:20px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:20px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p></div></footer>
 </div>
 
 <!-- ACCOUNT PAGE -->
@@ -643,12 +653,12 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.8);padding:60px 80px
       <button class="register-btn" onclick="registerUser()">Đăng Ký Ngay</button>
     </div>
   </div>
-  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:40px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 An Cuong Interior. All rights reserved.</p></div></footer>
+  <footer style="background:var(--brown-dark);color:rgba(255,255,255,.8);padding:40px 80px 28px;margin-top:40px;"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2025 Lumi Home Interior. All rights reserved.</p></div></footer>
 </div>
 
 <script>
 // ============================================================
-// ⚙️ CẤU HÌNH SUPABASE
+// CẤU HÌNH SUPABASE
 // ============================================================
 const SUPABASE_URL = 'https://arcygcxfzyckglzxpgsq.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFyY3lnY3hmenlja2dsenhwZ3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1NDkyNDksImV4cCI6MjA5NTEyNTI0OX0.SZ_rnI9wXj4QsjoIb2SAoef6RJR5bC6kx3SyTJOQroQ';
@@ -706,14 +716,6 @@ function navigate(page) {
 let allProducts = [];
 let activeCategory = 'all';
 
-// Khoảng giá: [min, max] — null = không giới hạn
-const PRICE_RANGES = [
-  { id: 'price1', label: 'Dưới 10 triệu',      min: 0,          max: 10_000_000 },
-  { id: 'price2', label: '10 – 20 triệu',       min: 10_000_000, max: 20_000_000 },
-  { id: 'price3', label: '20 – 50 triệu',       min: 20_000_000, max: 50_000_000 },
-  { id: 'price4', label: 'Trên 50 triệu',       min: 50_000_000, max: Infinity   },
-];
-
 async function fetchProducts() {
   const { data, error } = await db.from('products').select('*').eq('in_stock', true).order('created_at', { ascending: false });
   if (error) { console.error('Lỗi tải sản phẩm:', error); return []; }
@@ -732,58 +734,78 @@ function updateCategoryCounts() {
 }
 
 // ============================================================
-// LỌC SẢN PHẨM — hàm chính đã được sửa
+// PRICE FILTER LOGIC — ĐÃ SỬA HOÀN TOÀN
 // ============================================================
+function getActivePriceRanges() {
+  return {
+    p1: document.getElementById('price1')?.checked, // < 10tr
+    p2: document.getElementById('price2')?.checked, // 10-20tr
+    p3: document.getElementById('price3')?.checked, // 20-50tr
+    p4: document.getElementById('price4')?.checked, // > 50tr
+  };
+}
+
+function updatePriceFilterBar() {
+  const bar = document.getElementById('priceFilterBar');
+  const label = document.getElementById('priceFilterLabel');
+  if (!bar || !label) return;
+  const { p1, p2, p3, p4 } = getActivePriceRanges();
+  const activeCount = [p1, p2, p3, p4].filter(Boolean).length;
+  if (activeCount > 0) {
+    bar.classList.add('visible');
+    const rangeNames = [];
+    if (p1) rangeNames.push('< 10tr');
+    if (p2) rangeNames.push('10–20tr');
+    if (p3) rangeNames.push('20–50tr');
+    if (p4) rangeNames.push('> 50tr');
+    label.textContent = 'Giá: ' + rangeNames.join(', ');
+  } else {
+    bar.classList.remove('visible');
+  }
+}
+
+function resetPriceFilter() {
+  ['price1','price2','price3','price4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.checked = false;
+  });
+  updatePriceFilterBar();
+  renderProductsGrid();
+}
+
+function applyPriceFilter(list) {
+  const { p1, p2, p3, p4 } = getActivePriceRanges();
+  const anyChecked = p1 || p2 || p3 || p4;
+  // Nếu không chọn ô nào → không lọc
+  if (!anyChecked) return list;
+  return list.filter(product => {
+    const price = Number(product.price);
+    if (p1 && price < 10_000_000) return true;
+    if (p2 && price >= 10_000_000 && price < 20_000_000) return true;
+    if (p3 && price >= 20_000_000 && price <= 50_000_000) return true;
+    if (p4 && price > 50_000_000) return true;
+    return false;
+  });
+}
+
 function getFilteredProducts() {
   // 1. Lọc theo danh mục
   let list = activeCategory === 'all'
     ? [...allProducts]
     : allProducts.filter(p => p.category === activeCategory);
 
-  // 2. Lọc theo khoảng giá (chỉ áp dụng nếu có ít nhất 1 checkbox được tick)
-  const checkedRanges = PRICE_RANGES.filter(r => document.getElementById(r.id)?.checked);
-  if (checkedRanges.length > 0) {
-    list = list.filter(p =>
-      checkedRanges.some(r => p.price >= r.min && p.price < r.max)
-    );
-  }
+  // 2. Lọc theo khoảng giá (ĐÃ SỬA)
+  list = applyPriceFilter(list);
 
-  // 3. Sắp xếp
+  // 3. Cập nhật thanh indicator
+  updatePriceFilterBar();
+
+  // 4. Sắp xếp
   const sort = document.getElementById('sortSelect')?.value || 'newest';
-  if (sort === 'price_asc')  list.sort((a, b) => a.price - b.price);
-  if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+  if (sort === 'price_asc') list.sort((a, b) => Number(a.price) - Number(b.price));
+  else if (sort === 'price_desc') list.sort((a, b) => Number(b.price) - Number(a.price));
 
   return list;
-}
-
-// Hiển thị/ẩn nút "Bỏ lọc giá" và render active tags
-function updateActiveFilterUI() {
-  const checkedRanges = PRICE_RANGES.filter(r => document.getElementById(r.id)?.checked);
-  const clearBtn = document.getElementById('clearPriceBtn');
-  const tagsEl  = document.getElementById('activeFilterTags');
-  if (!clearBtn || !tagsEl) return;
-
-  clearBtn.style.display = checkedRanges.length > 0 ? 'block' : 'none';
-
-  tagsEl.innerHTML = checkedRanges.map(r => `
-    <span class="active-filter-tag">
-      ${r.label}
-      <button onclick="removePriceFilter('${r.id}')" title="Bỏ lọc này">×</button>
-    </span>`).join('');
-}
-
-function removePriceFilter(id) {
-  const el = document.getElementById(id);
-  if (el) el.checked = false;
-  renderProductsGrid();
-}
-
-function clearPriceFilters() {
-  PRICE_RANGES.forEach(r => {
-    const el = document.getElementById(r.id);
-    if (el) el.checked = false;
-  });
-  renderProductsGrid();
 }
 
 function productCardHTML(p, i) {
@@ -794,7 +816,7 @@ function productCardHTML(p, i) {
         ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
       </div>
       <div class="product-info">
-        <div class="product-category">${p.cat_label}</div>
+        <div class="product-category">${p.cat_label || ''}</div>
         <div class="product-name">${p.name}</div>
         <div class="product-price">${formatPrice(p.price)}</div>
         <button class="add-to-cart" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
@@ -814,25 +836,16 @@ async function renderProductsGrid() {
   const grid = document.getElementById('productsGridMain');
   if (!grid) return;
   if (!allProducts.length) await fetchProducts();
-
-  updateActiveFilterUI();
   const list = getFilteredProducts();
-
-  document.getElementById('productsCountLabel').textContent =
-    `Hiển thị ${list.length} của ${allProducts.length} sản phẩm`;
-
-  if (list.length === 0) {
-    grid.innerHTML = `
-      <div class="no-products-msg">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-        </svg>
-        <p>Không tìm thấy sản phẩm nào phù hợp với bộ lọc đã chọn.</p>
-        <button onclick="clearPriceFilters()">Xóa bộ lọc giá</button>
+  const countLabel = document.getElementById('productsCountLabel');
+  if (countLabel) countLabel.textContent = `Hiển thị ${list.length} / ${allProducts.length} sản phẩm`;
+  grid.innerHTML = list.length
+    ? list.map(productCardHTML).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;">
+        <div style="font-size:32px;margin-bottom:12px;">🔍</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;">Không tìm thấy sản phẩm</div>
+        <div style="font-size:13px;color:var(--text-muted);">Thử thay đổi bộ lọc hoặc <span style="color:var(--brown);cursor:pointer;text-decoration:underline;" onclick="resetPriceFilter()">xóa lọc giá</span></div>
       </div>`;
-  } else {
-    grid.innerHTML = list.map(productCardHTML).join('');
-  }
   setTimeout(initReveal, 100);
 }
 
@@ -976,7 +989,7 @@ async function addToCart(productId) {
   }
   await updateCartBadge();
   const p = allProducts.find(x => x.id === productId);
-  showToast(`Đã thêm "${p?.name}" vào giỏ hàng`);
+  showToast(`Đã thêm "${p?.name || 'sản phẩm'}" vào giỏ hàng`);
 }
 
 async function updateCartBadge() {
@@ -1002,7 +1015,7 @@ async function renderCart() {
         <img class="cart-item-img" src="${item.products.img}" alt="${item.products.name}">
         <div>
           <div class="cart-item-name">${item.products.name}</div>
-          <div class="cart-item-meta">${item.products.cat_label}</div>
+          <div class="cart-item-meta">${item.products.cat_label || ''}</div>
           <div class="cart-item-price-unit">${formatPrice(item.products.price)}</div>
         </div>
       </div>
@@ -1062,18 +1075,18 @@ async function renderCheckoutSummary() {
 }
 
 async function placeOrder() {
-  const name    = document.getElementById('ckName')?.value.trim();
-  const phone   = document.getElementById('ckPhone')?.value.trim();
-  const email   = document.getElementById('ckEmail')?.value.trim();
+  const name = document.getElementById('ckName')?.value.trim();
+  const phone = document.getElementById('ckPhone')?.value.trim();
+  const email = document.getElementById('ckEmail')?.value.trim();
   const address = document.getElementById('ckAddress')?.value.trim();
   if (!name || !phone || !email || !address) { showToast('Vui lòng điền đầy đủ thông tin bắt buộc!'); return; }
 
   const total = cartCache.reduce((s, i) => s + i.products.price * i.qty, 0);
   const { data: order, error: orderErr } = await db.from('orders').insert({
     session_id: SESSION_ID, full_name: name, phone, email, address,
-    city:    document.getElementById('ckCity')?.value,
+    city: document.getElementById('ckCity')?.value,
     district: document.getElementById('ckDistrict')?.value,
-    note:    document.getElementById('ckNote')?.value,
+    note: document.getElementById('ckNote')?.value,
     payment_method: selectedPayment,
     total_amount: total
   }).select().single();
@@ -1088,7 +1101,6 @@ async function placeOrder() {
   await db.from('cart_items').delete().eq('session_id', SESSION_ID);
   cartCache = [];
   await updateCartBadge();
-
   showToast(`🎉 Đặt hàng thành công! Mã đơn: ${order.order_code}`);
   setTimeout(() => navigate('home'), 2000);
 }
@@ -1097,9 +1109,9 @@ async function placeOrder() {
 // SUPABASE: CONTACT
 // ============================================================
 async function submitContact() {
-  const name    = document.getElementById('contactName')?.value.trim();
-  const phone   = document.getElementById('contactPhone')?.value.trim();
-  const email   = document.getElementById('contactEmail')?.value.trim();
+  const name = document.getElementById('contactName')?.value.trim();
+  const phone = document.getElementById('contactPhone')?.value.trim();
+  const email = document.getElementById('contactEmail')?.value.trim();
   const message = document.getElementById('contactMessage')?.value.trim();
   if (!name || !phone || !email || !message) { showToast('Vui lòng điền đầy đủ thông tin!'); return; }
 
@@ -1116,10 +1128,10 @@ async function submitContact() {
 }
 
 // ============================================================
-// SUPABASE AUTH
+// AUTH
 // ============================================================
 async function loginUser() {
-  const email    = document.getElementById('loginEmail')?.value;
+  const email = document.getElementById('loginEmail')?.value;
   const password = document.getElementById('loginPassword')?.value;
   if (!email || !password) { showToast('Vui lòng nhập email và mật khẩu!'); return; }
   const { error } = await db.auth.signInWithPassword({ email, password });
@@ -1128,9 +1140,9 @@ async function loginUser() {
 }
 
 async function registerUser() {
-  const email    = document.getElementById('regEmail')?.value;
+  const email = document.getElementById('regEmail')?.value;
   const password = document.getElementById('regPassword')?.value;
-  const name     = document.getElementById('regName')?.value;
+  const name = document.getElementById('regName')?.value;
   if (!email || !password || !name) { showToast('Vui lòng điền đầy đủ thông tin!'); return; }
   if (password.length < 6) { showToast('Mật khẩu phải có ít nhất 6 ký tự!'); return; }
   const { error } = await db.auth.signUp({ email, password, options: { data: { full_name: name } } });
@@ -1154,7 +1166,7 @@ function openSearch() {
 function closeSearch() { document.getElementById('searchOverlay').classList.remove('active'); }
 
 function renderSearchDefault() {
-  const grid   = document.getElementById('searchResults');
+  const grid = document.getElementById('searchResults');
   const header = document.getElementById('searchResultCount');
   const featured = allProducts.slice(0, 4);
   header.textContent = `Sản phẩm nổi bật (${allProducts.length})`;
@@ -1166,36 +1178,26 @@ function renderSearchDefault() {
 }
 
 function handleSearch(val) {
-  const grid   = document.getElementById('searchResults');
+  const grid = document.getElementById('searchResults');
   const header = document.getElementById('searchResultCount');
   if (!val.trim()) { renderSearchDefault(); return; }
   const results = allProducts.filter(p => p.name.toLowerCase().includes(val.toLowerCase())).slice(0, 4);
   header.textContent = `Kết quả tìm kiếm (${results.length})`;
   grid.innerHTML = results.length
-    ? results.map(p => `
-        <div class="search-product-item" onclick="navigate('products');closeSearch();">
-          <img class="search-product-img" src="${p.img}" alt="${p.name}">
-          <div><div class="search-product-name">${p.name}</div><div class="search-product-price">${formatPrice(p.price)}</div></div>
-        </div>`).join('')
+    ? results.map(p => `<div class="search-product-item" onclick="navigate('products');closeSearch();"><img class="search-product-img" src="${p.img}" alt="${p.name}"><div><div class="search-product-name">${p.name}</div><div class="search-product-price">${formatPrice(p.price)}</div></div></div>`).join('')
     : '<div style="color:var(--text-muted);font-size:13px;padding:16px;">Không tìm thấy sản phẩm nào.</div>';
 }
 
-document.getElementById('searchOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeSearch();
-});
+document.getElementById('searchOverlay').addEventListener('click', function(e) { if (e.target === this) closeSearch(); });
 
 // ============================================================
 // SCROLL REVEAL & HEADER
 // ============================================================
 function initReveal() {
   const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
-    });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.page.active [data-reveal]').forEach(el => {
-    el.classList.remove('revealed'); obs.observe(el);
-  });
+  document.querySelectorAll('.page.active [data-reveal]').forEach(el => { el.classList.remove('revealed'); obs.observe(el); });
 }
 
 window.addEventListener('scroll', () => {
